@@ -1,0 +1,8 @@
+[build]
+  publish = "/"
+  command = ""
+
+[[redirects]]
+  from = "/"
+  to = "/almendrabocaditos/imbox.html"
+  status = 200

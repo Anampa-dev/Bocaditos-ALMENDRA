@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postres Artesanales Almendra</title>
+  <meta name="description" content="Tortas, bocaditos y postres cuchareables hechos a pedido. Presentación boutique y delivery en Lima." />
+  <link rel="icon" href="data:," />
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --almendra-bg: #F7EFE6; } /* beige/almendra */
+    .almendra-bg { background-color: var(--almendra-bg); }
+  </style>
+</head>
+<body class="almendra-bg text-gray-900 min-h-screen">
+  <!-- NAV -->
+  <header class="sticky top-0 z-10 backdrop-blur bg-white/70 border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-full bg-amber-200 border flex items-center justify-center font-bold">PA</div>
+        <div>
+          <p class="font-semibold leading-tight">Postres Artesanales Almendra</p>
+          <p class="text-xs text-gray-600 -mt-0.5">Hechos con amor, sabor y arte</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="#historia" class="hover:underline">Historia</a>
+        <a href="#carta" class="hover:underline">Carta</a>
+        <a href="#galeria" class="hover:underline">Galería</a>
+        <a href="#pedido" class="hover:underline">Pedido</a>
+        <a href="#contacto" class="hover:underline">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+          Sabor real, <span class="text-amber-800">presentación boutique</span>
+        </h1>
+        <p class="mt-3 text-gray-700">
+          Tortas, bocaditos y postres cuchareables hechos a pedido. Delivery en Lima.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-full border border-amber-200 text-xs">Sin preservantes</span>
+          <span class="px-2.5 py-1 rounded-full border border-amber-200 text-xs">Insumos naturales</span>
+          <span class="px-2.5 py-1 rounded-full border border-amber-200 text-xs">Entrega en estaciones</span>
+        </div>
+        <div class="mt-6 flex gap-3">
+          <a href="#carta" class="rounded-xl border px-4 py-2 text-sm font-semibold">Ver carta</a>
+          <a id="ctaHero" href="#" class="rounded-xl border px-4 py-2 text-sm font-semibold">Escríbenos</a>
+        </div>
+      </div>
+      <div id="heroImg" class="aspect-[16/10] rounded-3xl border bg-cover bg-center shadow-sm"></div>
+    </div>
+  </section>
+
+  <!-- HISTORIA + LÍNEA DE TIEMPO -->
+  <section id="historia" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="rounded-3xl border bg-white overflow-hidden">
+      <div class="grid md:grid-cols-2">
+        <div class="p-6 md:p-8">
+          <h2 class="text-2xl md:text-3xl font-bold">Nuestra historia</h2>
+          <p class="mt-3 text-gray-700 leading-relaxed">
+            Hola, soy <strong>Sirena Almendra Chávez</strong>. Mientras estudio la carrera de pastelería,
+            convertí el sueño de mi niña interior en una realidad: <em>Pastelería Almendra</em>.
+            Disfruto crear cada postre con música de fondo y con el apoyo de quienes me animaron a emprender.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-full border border-amber-200 text-xs">Hecho en Lima</span>
+            <span class="px-2.5 py-1 rounded-full border border-amber-200 text-xs">Insumos naturales</span>
+            <span class="px-2.5 py-1 rounded-full border border-amber-200 text-xs">Arte + sabor</span>
+          </div>
+
+          <div class="mt-6 flex gap-3">
+            <a id="pdfBtn" href="#" target="_blank" rel="noopener noreferrer"
+               class="rounded-xl border px-4 py-2 text-sm font-semibold">Conóceme (PDF)</a>
+            <a id="igBtn" href="#" target="_blank" rel="noopener noreferrer"
+               class="rounded-xl border px-4 py-2 text-sm font-semibold">Instagram</a>
+          </div>
+
+          <div class="mt-8">
+            <ol class="relative border-s ps-6 space-y-5">
+              <li class="space-y-1">
+                <span class="absolute -start-3 mt-1.5 h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                <p class="text-xs text-amber-700 font-semibold">2023 — Inicio</p>
+                <p class="text-sm text-gray-700">Primeros pedidos entre amigos y familia.</p>
+              </li>
+              <li class="space-y-1">
+                <span class="absolute -start-3 mt-1.5 h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                <p class="text-xs text-amber-700 font-semibold">2024 — Catálogo y packs</p>
+                <p class="text-sm text-gray-700">Lanzamos packs combinados y ampliamos la carta.</p>
+              </li>
+              <li class="space-y-1">
+                <span class="absolute -start-3 mt-1.5 h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                <p class="text-xs text-amber-700 font-semibold">2025 — Corporativos</p>
+                <p class="text-sm text-gray-700">Atendemos eventos y mesas dulces para empresas.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div id="historiaImg" class="min-h-72 bg-cover bg-center"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section id="carta" class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex items-end justify-between gap-3 flex-wrap">
+      <h2 class="text-2xl md:text-3xl font-bold">Carta</h2>
+      <div class="flex items-center gap-3">
+        <div id="filterBar" class="flex flex-wrap gap-2"></div>
+        <input id="searchInput" aria-label="Buscar en la carta" class="rounded-xl border px-3 py-2 w-full md:w-80" placeholder="Buscar por nombre o etiqueta…" />
+      </div>
+    </div>
+    <div id="gridCarta" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+  </section>
+
+  <!-- INSTAGRAM FEED -->
+  <section id="instagram" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-2xl md:text-3xl font-bold">Instagram</h2>
+      <a id="igHeaderLink" class="text-sm underline" href="#" target="_blank" rel="noopener noreferrer">@postresalmendra.pe</a>
+    </div>
+    <div id="igFeed" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="max-w-6xl mx-auto px-4 py-10">
+    <h2 class="text-2xl md:text-3xl font-bold mb-4">Galería</h2>
+    <div id="gallery" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section id="pedido" class="max-w-6xl mx-auto px-4 py-10 grid lg:grid-cols-2 gap-6 items-start">
+    <div class="rounded-2xl border border-amber-200 p-5 bg-white">
+      <h3 class="text-lg font-semibold">Haz tu pedido</h3>
+      <p class="text-sm text-gray-700 mt-2">Envíanos tu idea (evento, fecha, cantidad) y te respondemos por WhatsApp.</p>
+      <a id="ctaPedido" href="#" class="mt-4 inline-flex rounded-xl border px-4 py-2 text-sm font-semibold">Escribir por WhatsApp</a>
+    </div>
+    <div class="rounded-2xl border border-amber-200 p-5 bg-white">
+      <h3 class="text-lg font-semibold">Políticas y medios de pago</h3>
+      <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-gray-700">
+        <li>Anticipación mínima: 2 días para producción.</li>
+        <li>Reserva con 50% de adelanto.</li>
+        <li>Entrega en estaciones del tren (otras zonas con recargo).</li>
+        <li>Pagos por Yape, Plin o transferencia.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="rounded-2xl border border-amber-200 p-6 bg-white">
+      <h2 class="text-2xl font-bold mb-2">Contacto</h2>
+      <div class="grid md:grid-cols-2 gap-6 text-sm">
+        <div>
+          <p>Email: <a id="emailLink" class="underline" href="#">—</a></p>
+          <p>WhatsApp: <a id="waLink" class="underline" href="#">—</a></p>
+          <p>Instagram: <a id="igLink" class="underline" href="#" target="_blank" rel="noopener noreferrer">@postresalmendra.pe</a></p>
+        </div>
+        <p>¿Evento corporativo o cumpleaños? Escríbenos y te ayudamos a armar la combinación perfecta de dulces y salados.</p>
+      </div>
+    </div>
+    <footer class="text-center text-xs text-gray-600 mt-6">© <span id="year"></span> Postres Artesanales Almendra — Hecho con ❤ en Lima</footer>
+  </section>
+
+  <!-- ====== APP (JavaScript vanilla) ====== -->
+  <script>
+    // ======= CONFIG EDITABLE =======
+    const CONFIG = {
+      PHONE_DISPLAY: "933-670-129",
+      PHONE_WHATS: "51933670129",
+      EMAIL: "pasteleria.almendra@example.com",
+      INSTAGRAM: "https://www.instagram.com/postresalmendra.pe",
+      PDF_LINK: "https://tu-enlace-publico-a-pdf.com/almendra.pdf",
+      HERO_IMG: "https://images.unsplash.com/photo-1587241321921-91a834d6d191?q=80&w=1600&auto=format&fit=crop", // Torta boutique con decoración elegante
+      HISTORIA_IMG: "https://images.unsplash.com/photo-1516054575922-f0b8eeadec1a?q=80&w=1600&auto=format&fit=crop", // Proceso de elaboración
+
+      CATEGORIES: [
+        { id: "tortas", label: "Tortas" },
+        { id: "dulces", label: "Dulces" },
+        { id: "salados", label: "Salados" },
+        { id: "packs", label: "Packs" },
+      ],
+
+      /* Cada ítem ahora incluye `img` (foto del producto) */
+      ITEMS: [
+        // --- Tortas (existentes) ---
+        {
+          id: "torta-chocolate",
+          category: "tortas",
+          name: "Torta de Chocolate",
+          img: "https://images.unsplash.com/photo-1619846227717-205b9dccac17?q=80&w=1200&auto=format&fit=crop",
+          tiers: [{ qty: "Unidad", price: 65 }],
+          tags: ["torta","chocolate"]
+        },
+        {
+          id: "torta-zanahoria",
+          category: "tortas",
+          name: "Torta de Zanahoria",
+          img: "https://images.unsplash.com/photo-1587241321921-91a834d6d191?q=80&w=1200&auto=format&fit=crop",
+          tiers: [{ qty: "Unidad", price: 70 }],
+          tags: ["torta","zanahoria"]
+        },
+
+        // --- BOCADITOS: SALADOS ---
+        {
+          id: "empanaditas-pollo-carne",
+          category: "salados",
+          name: "Empanaditas de Pollo y Carne",
+          img: "https://images.unsplash.com/photo-1635321350281-e2a91ecffd00?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 45 },
+            { qty: "50 uds", price: 80 }
+          ],
+          tags: ["empanada","salado"]
+        },
+        {
+          id: "brochetas-choclo-queso",
+          category: "salados",
+          name: "Brochetas de choclo y queso",
+          img: "https://images.unsplash.com/photo-1635321350281-e2a91ecffd00?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 25 },
+            { qty: "50 uds", price: 45 }
+          ],
+          tags: ["brocheta","salado"]
+        },
+        {
+          id: "tequenos-queso",
+          category: "salados",
+          name: "Tequeños de Queso",
+          img: "https://images.unsplash.com/photo-1635321350281-e2a91ecffd00?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 60 },
+            { qty: "100 uds", price: 100 }
+          ],
+          tags: ["tequeño","salado"]
+        },
+        {
+          id: "tequenos-jamon",
+          category: "salados",
+          name: "Tequeños de Jamón",
+          img: "https://images.unsplash.com/photo-1635321350281-e2a91ecffd00?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 60 },
+            { qty: "100 uds", price: 100 }
+          ],
+          tags: ["tequeño","salado"]
+        },
+        {
+          id: "tequenos-mixtos",
+          category: "salados",
+          name: "Tequeños Mixtos (queso + jamón)",
+          img: "https://images.unsplash.com/photo-1635321350281-e2a91ecffd00?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 60 },
+            { qty: "100 uds", price: 100 }
+          ],
+          tags: ["tequeño","mixto"]
+        },
+        {
+          id: "mini-pizza-pepperoni",
+          category: "salados",
+          name: "Mini Pizza Americana y Pepperoni",
+          img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 60 },
+            { qty: "100 uds", price: 100 }
+          ],
+          tags: ["pizza","salado"]
+        },
+        {
+          id: "panuelitos-queso",
+          category: "salados",
+          name: "Pañuelitos de Queso",
+          img: "https://images.unsplash.com/photo-1635321350281-e2a91ecffd00?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 35 },
+            { qty: "50 uds", price: 60 }
+          ],
+          tags: ["panuelito","queso"]
+        },
+        {
+          id: "enrolladitos-hotdog",
+          category: "salados",
+          name: "Enrolladitos de Hotdog",
+          img: "https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 35 },
+            { qty: "50 uds", price: 60 },
+            { qty: "100 uds", price: 110 }
+          ],
+          tags: ["hotdog","salado"]
+        },
+        {
+          id: "petipan-jamon-queso",
+          category: "salados",
+          name: "Petipán de Jamón y Queso",
+          img: "https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 45 },
+            { qty: "50 uds", price: 90 },
+            { qty: "100 uds", price: 170 }
+          ],
+          tags: ["petipan","salado"]
+        },
+        {
+          id: "petipan-pollo",
+          category: "salados",
+          name: "Petipán de Pollo",
+          img: "https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 45 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 160 }
+          ],
+          tags: ["petipan","pollo"]
+        },
+        {
+          id: "petipan-huevo-tocino",
+          category: "salados",
+          name: "Petipán de Huevo y Tocino",
+          img: "https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 45 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 160 }
+          ],
+          tags: ["petipan","huevo"]
+        },
+        {
+          id: "petipan-pollo-durazno",
+          category: "salados",
+          name: "Petipán de Pollo y Durazno",
+          img: "https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 45 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 160 }
+          ],
+          tags: ["petipan","dulce-salado"]
+        },
+        {
+          id: "mini-triple-clasico",
+          category: "salados",
+          name: "Mini Triple Clásico (pollo, jamón y queso)",
+          img: "https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 45 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 160 }
+          ],
+          tags: ["sanguchito","mini"]
+        },
+        {
+          id: "mini-frankfurter",
+          category: "salados",
+          name: "Mini Frankfurter (incluye papas)",
+          img: "https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 55 },
+            { qty: "50 uds", price: 100 },
+            { qty: "100 uds", price: 200 }
+          ],
+          tags: ["frankfurter","mini"]
+        },
+        {
+          id: "mini-choripan",
+          category: "salados",
+          name: "Mini Choripán (incluye papas)",
+          img: "https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 55 },
+            { qty: "50 uds", price: 110 },
+            { qty: "100 uds", price: 200 }
+          ],
+          tags: ["choripan","mini"]
+        },
+        {
+          id: "mini-hamburguesa",
+          category: "salados",
+          name: "Mini Hamburguesa (con cheddar)",
+          img: "https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 60 },
+            { qty: "50 uds", price: 110 },
+            { qty: "100 uds", price: 210 }
+          ],
+          tags: ["hamburguesa","mini"]
+        },
+        {
+          id: "mini-crispy-chicken",
+          category: "salados",
+          name: "Mini Crispy Chicken",
+          img: "https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 60 },
+            { qty: "50 uds", price: 110 },
+            { qty: "100 uds", price: 210 }
+          ],
+          tags: ["pollo","mini"]
+        },
+        {
+          id: "mini-chicken-ciabattitas",
+          category: "salados",
+          name: "Mini Chicken Ciabattitas (pollo crispy y lechuga)",
+          img: "https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 60 },
+            { qty: "50 uds", price: 100 },
+            { qty: "100 uds", price: 200 }
+          ],
+          tags: ["ciabatta","pollo"]
+        },
+        {
+          id: "mini-croissant-pollo",
+          category: "salados",
+          name: "Mini Croissant de Pollo",
+          img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 60 },
+            { qty: "50 uds", price: 100 },
+            { qty: "100 uds", price: 210 }
+          ],
+          tags: ["croissant","pollo"]
+        },
+        {
+          id: "mini-croissant-mixto",
+          category: "salados",
+          name: "Mini Croissant Mixto (jamón y queso)",
+          img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 60 },
+            { qty: "50 uds", price: 100 },
+            { qty: "100 uds", price: 210 }
+          ],
+          tags: ["croissant","mixto"]
+        },
+        {
+          id: "arabito-de-pollo",
+          category: "salados",
+          name: "Arabito de Pollo (lechuga y mayonesa)",
+          img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 160 }
+          ],
+          tags: ["arabito","pollo"]
+        },
+        {
+          id: "sanguchito-chicharron",
+          category: "salados",
+          name: "Sanguchito de Chicharrón (camote y salsa criolla)",
+          img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 65 },
+            { qty: "50 uds", price: 110 },
+            { qty: "100 uds", price: 230 }
+          ],
+          tags: ["sanguchito","chicharron"]
+        },
+        {
+          id: "sanguchito-pollo-brasa",
+          category: "salados",
+          name: "Sanguchito de Pollo a la Brasa",
+          img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 50 },
+            { qty: "50 uds", price: 100 },
+            { qty: "100 uds", price: 200 }
+          ],
+          tags: ["sanguchito","pollo"]
+        },
+        {
+          id: "sanguchito-lomo-saltado",
+          category: "salados",
+          name: "Sanguchito de Lomo Saltado",
+          img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 65 },
+            { qty: "50 uds", price: 110 },
+            { qty: "100 uds", price: 230 }
+          ],
+          tags: ["sanguchito","lomo"]
+        },
+        {
+          id: "alitas-bouchet",
+          category: "salados",
+          name: "Alitas Bouchet",
+          img: "https://images.unsplash.com/photo-1541542684-0c9a2f3c1a8b?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 50 },
+            { qty: "50 uds", price: 95 },
+            { qty: "100 uds", price: 180 }
+          ],
+          tags: ["alitas"]
+        },
+        {
+          id: "causitas-de-pollo",
+          category: "salados",
+          name: "Causitas de Pollo",
+          img: "https://images.unsplash.com/photo-1541542684-0c9a2f3c1a8b?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 160 }
+          ],
+          tags: ["causa","pollo"]
+        },
+        {
+          id: "brochetitas-de-pollo",
+          category: "salados",
+          name: "Brochetitas de Pollo",
+          img: "https://images.unsplash.com/photo-1541542684-0c9a2f3c1a8b?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 60 },
+            { qty: "50 uds", price: 100 },
+            { qty: "100 uds", price: 210 }
+          ],
+          tags: ["brocheta","pollo"]
+        },
+        {
+          id: "mini-butifarras",
+          category: "salados",
+          name: "Mini Butifarras (jamón de país y lechuga)",
+          img: "https://images.unsplash.com/photo-1541542684-0c9a2f3c1a8b?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 65 },
+            { qty: "50 uds", price: 115 },
+            { qty: "100 uds", price: 230 }
+          ],
+          tags: ["butifarra","salado"]
+        },
+
+        // --- BOCADITOS: DULCES ---
+        {
+          id: "mini-pie-manzana",
+          category: "dulces",
+          name: "Mini Pie de Manzana",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["pie","dulce"]
+        },
+        {
+          id: "mini-pie-limon",
+          category: "dulces",
+          name: "Mini Pie de Limón",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["pie","limon"]
+        },
+        {
+          id: "mini-pie-maracuya",
+          category: "dulces",
+          name: "Mini Pie de Maracuyá",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["pie","maracuya"]
+        },
+        {
+          id: "alfajorcitos-dulces",
+          category: "dulces",
+          name: "Alfajorcitos",
+          img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 35 },
+            { qty: "50 uds", price: 60 },
+            { qty: "100 uds", price: 120 }
+          ],
+          tags: ["alfajor"]
+        },
+        {
+          id: "mini-brownies-25",
+          category: "dulces",
+          name: "Mini Brownies",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["brownie"]
+        },
+        {
+          id: "trufitas",
+          category: "dulces",
+          name: "Trufitas",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 35 },
+            { qty: "50 uds", price: 60 },
+            { qty: "100 uds", price: 120 }
+          ],
+          tags: ["trufa"]
+        },
+        {
+          id: "cocaditas",
+          category: "dulces",
+          name: "Cocaditas",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 30 },
+            { qty: "50 uds", price: 60 },
+            { qty: "100 uds", price: 130 }
+          ],
+          tags: ["cocada"]
+        },
+        {
+          id: "mini-conos-mandar",
+          category: "dulces",
+          name: "Mini Conos de Manjar",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["cono","manjar"]
+        },
+        {
+          id: "relampaguitos-chocolate",
+          category: "dulces",
+          name: "Relampaguitos de Chocolate",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["chocolate"]
+        },
+        {
+          id: "milhojitas-manjarde",
+          category: "dulces",
+          name: "Milhojitas de Manjar Blanco",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["milhojita"]
+        },
+        {
+          id: "milhojitas-crema",
+          category: "dulces",
+          name: "Milhojitas con Crema Pastelera",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["milhojita","crema"]
+        },
+        {
+          id: "tartaletas-fresa",
+          category: "dulces",
+          name: "Tartaletitas de Fresa",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["tartaleta","fresa"]
+        },
+        {
+          id: "tartaletas-durazno",
+          category: "dulces",
+          name: "Tartaletitas de Durazno",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["tartaleta","durazno"]
+        },
+        {
+          id: "tartaletas-chocolate",
+          category: "dulces",
+          name: "Tartaletitas de Chocolate",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["tartaleta","chocolate"]
+        },
+        {
+          id: "mini-karamanduca",
+          category: "dulces",
+          name: "Mini Karamanduca",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 35 },
+            { qty: "50 uds", price: 70 },
+            { qty: "100 uds", price: 130 }
+          ],
+          tags: ["karamanduca"]
+        },
+        {
+          id: "mini-empanada-dulce",
+          category: "dulces",
+          name: "Mini Empanada Dulce",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 30 },
+            { qty: "50 uds", price: 50 },
+            { qty: "100 uds", price: 100 }
+          ],
+          tags: ["empanada","dulce"]
+        },
+        {
+          id: "mini-niditos-de-amor",
+          category: "dulces",
+          name: "Mini Niditos de Amor",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 35 },
+            { qty: "50 uds", price: 70 },
+            { qty: "100 uds", price: 130 }
+          ],
+          tags: ["nidito"]
+        },
+        {
+          id: "mini-orejitas",
+          category: "dulces",
+          name: "Mini Orejitas",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["galleta"]
+        },
+        {
+          id: "mini-piononitos",
+          category: "dulces",
+          name: "Mini Piononitos",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["pionono"]
+        },
+        {
+          id: "galleta-chocochips",
+          category: "dulces",
+          name: "Galleta Chocochips",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 70 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["galleta"]
+        },
+        {
+          id: "mini-cheesecake-fresa",
+          category: "dulces",
+          name: "Mini Cheesecake Fresa",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 80 },
+            { qty: "100 uds", price: 150 }
+          ],
+          tags: ["cheesecake","fresa"]
+        },
+        {
+          id: "mini-cheesecake-maracuya",
+          category: "dulces",
+          name: "Mini Cheesecake Maracuyá",
+          img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 70 },
+            { qty: "100 uds", price: 130 }
+          ],
+          tags: ["cheesecake","maracuya"]
+        },
+        {
+          id: "alfajores-chocolate",
+          category: "dulces",
+          name: "Alfajores cubiertos de Chocolate",
+          img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "50 uds", price: 65 },
+            { qty: "100 uds", price: 130 }
+          ],
+          tags: ["alfajor"]
+        },
+        {
+          id: "alfajores-chispas",
+          category: "dulces",
+          name: "Alfajores con Chispas de Chocolate",
+          img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "25 uds", price: 40 },
+            { qty: "50 uds", price: 70 },
+            { qty: "100 uds", price: 120 }
+          ],
+          tags: ["alfajor"]
+        },
+        {
+          id: "cupcakes-bañados",
+          category: "dulces",
+          name: "Cupcakes bañados en chocolate con grageas (vainilla o chocolate)",
+          img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "12 uds", price: 50 },
+            { qty: "50 uds", price: 175 }
+          ],
+          tags: ["cupcake"]
+        },
+        {
+          id: "muffins-vainilla-chips",
+          category: "dulces",
+          name: "Muffins de Vainilla con Chispas de Chocolate",
+          img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=1200&auto=format&fit=crop",
+          tiers: [
+            { qty: "12 uds", price: 50 },
+            { qty: "50 uds", price: 175 }
+          ],
+          tags: ["muffin"]
+        },
+
+        // --- PACKS y MEGAPACKS ---
+        {
+          id: "pack-60-std",
+          category: "packs",
+          name: "Pack 60 bocaditos (mixto)",
+          img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop",
+          tiers: [ { qty: "60 uds", price: 85 } ],
+          tags: ["pack"]
+        },
+        {
+          id: "pack-125",
+          category: "packs",
+          name: "Pack 125 bocaditos",
+          img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop",
+          tiers: [ { qty: "125 uds", price: 140 } ],
+          tags: ["pack"]
+        },
+        {
+          id: "megapack-237",
+          category: "packs",
+          name: "Mega Pack 237 bocaditos",
+          img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop",
+          tiers: [ { qty: "237 uds", price: 350 } ],
+          tags: ["megapack"]
+        },
+        {
+          id: "megapack-275",
+          category: "packs",
+          name: "Mega Pack 275 bocaditos",
+          img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop",
+          tiers: [ { qty: "275 uds", price: 450 } ],
+          tags: ["megapack"]
+        },
+        {
+          id: "supermega-400",
+          category: "packs",
+          name: "Super Mega Pack 400 bocaditos",
+          img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop",
+          tiers: [ { qty: "400 uds", price: 520 } ],
+          tags: ["superpack"]
+        }
+      ],
+
+      IG_FEED: [
+        "https://images.unsplash.com/photo-1619846227717-205b9dccac17?q=80&w=800&auto=format&fit=crop", // Pastel de chocolate
+        "https://images.unsplash.com/photo-1587241321921-91a834d6d191?q=80&w=800&auto=format&fit=crop", // Torta elegante
+        "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=800&auto=format&fit=crop", // Mini pasteles
+        "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=800&auto=format&fit=crop", // Postres variados
+      ],
+      GALLERY: [
+        "https://images.unsplash.com/photo-1587241321921-91a834d6d191?q=80&w=1200&auto=format&fit=crop", // Torta elegante
+        "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop", // Mini pasteles
+        "https://images.unsplash.com/photo-1619846227717-205b9dccac17?q=80&w=1200&auto=format&fit=crop", // Pastel de chocolate
+        "https://images.unsplash.com/photo-1635321350281-e2a91ecffd00?q=80&w=1200&auto=format&fit=crop", // Postre artesanal
+      ],
+    };
+
+    // ======= HELPERS =======
+    const PEN = new Intl.NumberFormat("es-PE", { style: "currency", currency: "PEN", maximumFractionDigits: 0 });
+    const currency = (n) => PEN.format(n);
+    const waLink = (text) => `https://wa.me/${CONFIG.PHONE_WHATS}?text=${encodeURIComponent(text)}`;
+
+    // ======= HERO / HISTORIA / CONTACT LINKS =======
+    document.getElementById("heroImg").style.backgroundImage = `url(${CONFIG.HERO_IMG})`;
+    document.getElementById("historiaImg").style.backgroundImage = `url(${CONFIG.HISTORIA_IMG})`;
+    document.getElementById("ctaHero").href = waLink("Hola, quiero hacer un pedido.");
+    document.getElementById("ctaPedido").href = waLink("Hola Almendra, quiero reservar un pedido (fecha, cantidades, sabores)");
+    document.getElementById("emailLink").textContent = CONFIG.EMAIL;
+    document.getElementById("emailLink").href = `mailto:${CONFIG.EMAIL}`;
+    document.getElementById("waLink").textContent = CONFIG.PHONE_DISPLAY;
+    document.getElementById("waLink").href = `https://wa.me/${CONFIG.PHONE_WHATS}`;
+    document.getElementById("igLink").href = CONFIG.INSTAGRAM;
+    document.getElementById("igBtn").href = CONFIG.INSTAGRAM;
+    document.getElementById("igHeaderLink").href = CONFIG.INSTAGRAM;
+    document.getElementById("pdfBtn").href = CONFIG.PDF_LINK;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ======= INSTAGRAM FEED (estático) =======
+    const igEl = document.getElementById("igFeed");
+    CONFIG.IG_FEED.forEach((src) => {
+      const a = document.createElement("a");
+      a.href = CONFIG.INSTAGRAM;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "block aspect-square rounded-2xl border bg-cover bg-center";
+      a.style.backgroundImage = `url(${src})`;
+      igEl.appendChild(a);
+    });
+
+    // ======= GALERÍA =======
+    const galleryEl = document.getElementById("gallery");
+    CONFIG.GALLERY.forEach((src) => {
+      const a = document.createElement("a");
+      a.href = src;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "block aspect-square rounded-2xl border bg-cover bg-center";
+      a.style.backgroundImage = `url(${src})`;
+      galleryEl.appendChild(a);
+    });
+
+    // ======= FILTROS + BÚSQUEDA =======
+    let activeCategory = CONFIG.CATEGORIES[0]?.id || "tortas";
+    let searchTerm = "";
+    let searchTimeout;
+
+    const filterBar = document.getElementById("filterBar");
+    const searchInput = document.getElementById("searchInput");
+
+    // Crear botones de filtro
+    CONFIG.CATEGORIES.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.textContent = c.label;
+      btn.setAttribute("aria-pressed", String(activeCategory === c.id));
+      btn.setAttribute("data-category", c.id);
+      btn.className = getButtonClass(c.id === activeCategory);
+      btn.addEventListener("click", () => {
+        if (activeCategory !== c.id) {
+          activeCategory = c.id;
+          updateButtons();
+          renderCatalog();
+          searchInput.focus();
+        }
+      });
+      filterBar.appendChild(btn);
+    });
+
+    function getButtonClass(isActive) {
+      return `px-3 py-2 rounded-xl border text-sm transition-all duration-300 ${
+        isActive 
+          ? "bg-amber-100 border-amber-300 shadow-sm" 
+          : "hover:bg-white/50 hover:border-amber-200"
+      }`;
+    }
+
+    function updateButtons() {
+      [...filterBar.children].forEach((btn) => {
+        const isActive = btn.dataset.category === activeCategory;
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.className = getButtonClass(isActive);
+      });
+    }
+
+    // Búsqueda con debounce
+    searchInput.addEventListener("input", (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        const newSearchTerm = e.target.value.toLowerCase().trim();
+        if (searchTerm !== newSearchTerm) {
+          searchTerm = newSearchTerm;
+          renderCatalog();
+        }
+      }, 300);
+    });
+
+    // ======= RENDER CARTA (con imagen por producto) =======
+    const gridCarta = document.getElementById("gridCarta");
+
+    function productCardHTML(item) {
+      const img = item.img ? `
+        <div class="overflow-hidden rounded-xl">
+          <div class="w-full h-48 bg-cover bg-center transition-transform duration-300 hover:scale-[1.03]"
+               style="background-image: url('${item.img}')"
+               role="img"
+               aria-label="${item.name}">
+          </div>
+        </div>
+      ` : "";
+
+      const tiersHTML = item.tiers.map((t) => `
+        <div class="flex items-center justify-between">
+          <span class="text-gray-700">${t.qty}</span>
+          <span class="font-semibold">${currency(t.price)}</span>
+        </div>
+      `).join("");
+
+      const tagsHTML = (item.tags || []).map(t => `
+        <span class="px-2.5 py-1 rounded-full border border-amber-200 text-xs">${t}</span>
+      `).join("");
+
+      const wa = `https://wa.me/${CONFIG.PHONE_WHATS}?text=${encodeURIComponent(
+        `Hola, quisiera cotizar ${item.name} – ${item.tiers.map(t => t.qty).join(" / ")}`
+      )}`;
+
+      return `
+        <div class="rounded-2xl border border-amber-200 p-4 bg-white hover:shadow-sm">
+          ${img}
+          <div class="flex items-start justify-between gap-3 mt-3">
+            <h3 class="text-base font-semibold">${item.name}</h3>
+            <div class="flex gap-1 flex-wrap justify-end">${tagsHTML}</div>
+          </div>
+          <div class="mt-3 space-y-1 text-sm">${tiersHTML}</div>
+          <a href="${wa}" class="mt-3 inline-flex w-full justify-center rounded-xl border px-4 py-2 text-sm font-medium hover:shadow-xs">Pedir por WhatsApp</a>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      const gridCarta = document.getElementById("gridCarta");
+      
+      // Filtrar items
+      const filtered = CONFIG.ITEMS
+        .filter(i => i.category === activeCategory)
+        .filter(i => {
+          if (!searchTerm) return true;
+          const searchableText = [
+            i.name,
+            ...(i.tags || []),
+            ...(i.tiers || []).map(t => t.qty)
+          ].join(" ").toLowerCase();
+          return searchableText.includes(searchTerm);
+        });
+
+      // Mensaje cuando no hay resultados
+      if (filtered.length === 0) {
+        gridCarta.innerHTML = `
+          <div class="col-span-full text-center py-8">
+            <p class="text-gray-600 mb-2">No encontramos resultados para tu búsqueda.</p>
+            <button onclick="document.getElementById('searchInput').value=''; document.getElementById('searchInput').dispatchEvent(new Event('input'));"
+                    class="text-sm text-amber-700 hover:text-amber-800 underline">
+              Limpiar búsqueda
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Renderizar productos con efecto de aparición gradual
+      gridCarta.innerHTML = filtered.map((item, index) => `
+        <div class="opacity-0 transition-opacity duration-500" style="animation: fadeIn 0.5s ease-out ${index * 0.1}s forwards">
+          ${productCardHTML(item)}
+        </div>
+      `).join("");
+    }
+
+    // Añadir la animación de fadeIn al CSS
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Primer render
+    renderCatalog();
+  </script>
+</body>
+</html>
