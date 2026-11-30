@@ -16,8 +16,9 @@ Los pedidos se tomaban a mano: el cliente preguntaba precios por mensaje, el neg
 
 ## Qué hace
 
-- **Carta con filtros y búsqueda** (la búsqueda recorre toda la carta e ignora tildes: "tequeno" encuentra "Tequeños").
-- **Armado del pedido**: cada producto tiene sus presentaciones (25, 50, 100 uds…); se suman al pedido y el total se calcula solo. El pedido se guarda en el navegador si el cliente cierra la página.
+- **Carta con foto, filtros y búsqueda**: los packs para eventos van primero; la barra de categorías y el buscador quedan fijos al bajar, y la búsqueda recorre toda la carta e ignora tildes ("tequeno" encuentra "Tequeños").
+- **Precio por unidad**: cada presentación muestra cuánto sale cada bocadito (ej. 25 uds a S/ 40 → S/1.60 c/u), para comparar al armar un evento.
+- **Armado del pedido**: cada producto tiene sus presentaciones (25, 50, 100 uds…); se suman al pedido y el total se calcula solo. En computadora el pedido es una columna fija junto a la carta; en celular, una barra inferior que abre una hoja con el detalle. El pedido se guarda en el navegador si el cliente cierra la página.
 - **Envío por WhatsApp**: valida nombre y fecha (respetando los días mínimos de anticipación) y abre WhatsApp con un mensaje como este:
 
   ```
@@ -29,9 +30,11 @@ Los pedidos se tomaban a mano: el cliente preguntaba precios por mensaje, el neg
   Total referencial: S/ 145
   Nombre: …
   Fecha de entrega: jueves, 3 de diciembre
+  Entrega: estación del tren (…)
   ```
 
-- **Responsive y accesible**: pensado primero para celular; navegable con teclado, con etiquetas para lectores de pantalla y respeto a "reducir movimiento".
+- **Responsive y accesible**: pensado primero para celular (tarjetas compactas, botones táctiles grandes); navegable con teclado, contraste AA, etiquetas para lectores de pantalla y respeto a "reducir movimiento".
+- **Liviano**: sin frameworks; fuentes propias (Shrikhand y Figtree, alojadas en `fonts/`); fotos en WebP de ~35 KB que cargan a medida que se bajan.
 
 ## Estructura
 
@@ -40,7 +43,9 @@ index.html        Página
 css/styles.css    Estilos (CSS propio, sin frameworks ni paso de compilación)
 js/carta.js       Carta, precios, fotos y datos de contacto  ← lo único que se edita
 js/app.js         Lógica de la carta y del pedido
-img/              Favicon e imágenes
+fonts/            Tipografías (WOFF2)
+img/referencial/  Fotos de banco rotuladas como referenciales (+ creditos.json)
+PRODUCT.md        Contexto del negocio para futuras mejoras de diseño
 ```
 
 ### Cambiar precios o productos
@@ -51,12 +56,16 @@ Todo está en [`js/carta.js`](js/carta.js). Cada producto tiene un `id`, una cat
 { id: "tequenos-queso", cat: "salados", nombre: "Tequeños de queso", precios: [["25 uds", 40], ["50 uds", 60]] },
 ```
 
-### Añadir fotos reales
+### Fotos
 
-1. Guardar la foto en `img/productos/` con el `id` del producto como nombre, por ejemplo `img/productos/tequenos-queso.jpg` (idealmente ~800 px de ancho y menos de 200 KB).
-2. Añadir `img: "img/productos/tequenos-queso.jpg"` a ese producto en `js/carta.js`.
+Hoy **todas las fotos son referenciales**: vienen de [Unsplash](https://unsplash.com/es) (licencia libre), se eligieron a mano una por una para que se parezcan al producto, y la página rotula cada una como "Foto referencial". Los créditos de cada autor están en `img/referencial/creditos.json` y se muestran al pie de la página. Algunos productos muy peruanos (causitas, petipán, niditos de amor) usan la foto más parecida que había.
 
-Las fotos de la portada y de la historia son **referenciales** (Unsplash, licencia libre) y la página las rotula así. Se reemplazarán por fotos propias del negocio.
+Para reemplazarlas por fotos reales del negocio:
+
+1. Guardar la foto en `img/productos/` con el `id` del producto como nombre, por ejemplo `img/productos/tequenos-queso.webp` (unos 720 × 540 px, idealmente menos de 100 KB).
+2. Añadir `img: "img/productos/tequenos-queso.webp"` a ese producto en `js/carta.js`. La etiqueta "Foto referencial" desaparece sola para ese producto.
+
+La portada y la historia se cambian en `fotos` dentro del mismo archivo.
 
 ## Ver en local
 

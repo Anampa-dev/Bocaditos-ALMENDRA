@@ -2,10 +2,12 @@
  * Carta y datos del negocio — este es el ÚNICO archivo que hay que editar
  * para cambiar precios, productos, fotos o datos de contacto.
  *
- * Fotos de productos: guardar la imagen en img/productos/ con el `id` del
- * producto como nombre (ej. img/productos/tequenos-queso.jpg) y añadir
- * `img: "img/productos/tequenos-queso.jpg"` al producto. Sin `img`, la
- * tarjeta se muestra solo con texto.
+ * Fotos de productos
+ * - Hoy cada producto muestra una foto REFERENCIAL de banco (Unsplash), guardada
+ *   en img/referencial/carta/<id>.webp; la página la rotula como "Foto referencial".
+ * - Para usar una foto real: guardarla en img/productos/ (ej. img/productos/tequenos-queso.webp,
+ *   unos 720 × 540 px) y añadir al producto  img: "img/productos/tequenos-queso.webp".
+ *   Con `img` la etiqueta de foto referencial desaparece para ese producto.
  */
 window.ALMENDRA = {
   negocio: {
@@ -19,20 +21,22 @@ window.ALMENDRA = {
 
   // Imágenes generales. `referencial: true` muestra la etiqueta "Foto referencial".
   fotos: {
-    portada: { src: "img/referencial/cupcakes.jpg", alt: "Cupcakes con crema de fresa", referencial: true },
-    historia: { src: "img/referencial/torta.jpg", alt: "Torta artesanal espolvoreada con azúcar", referencial: true },
+    portada: { src: "img/referencial/portada.webp", alt: "Mesa con bocaditos dulces variados: macarons, tartaletas y mini postres", referencial: true },
+    historia: { src: "img/referencial/historia.webp", alt: "Manos amasando sobre una mesa enharinada", referencial: true },
   },
+  carpetaFotosReferenciales: "img/referencial/carta/",
 
   // Fotos reales para la galería. Mientras esté vacía, la sección no aparece.
   galeria: [
     // { src: "img/galeria/mesa-dulce.jpg", alt: "Mesa dulce para cumpleaños" },
   ],
 
+  // El orden aquí es el orden en la carta.
   categorias: [
-    { id: "tortas", nombre: "Tortas" },
-    { id: "dulces", nombre: "Bocaditos dulces" },
-    { id: "salados", nombre: "Bocaditos salados" },
-    { id: "packs", nombre: "Packs" },
+    { id: "packs", nombre: "Packs para eventos", corto: "Packs" },
+    { id: "salados", nombre: "Bocaditos salados", corto: "Salados" },
+    { id: "dulces", nombre: "Bocaditos dulces", corto: "Dulces" },
+    { id: "tortas", nombre: "Tortas", corto: "Tortas" },
   ],
 
   // precios: [cantidad, precio en soles]
