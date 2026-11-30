@@ -2,6 +2,8 @@
 
 Carta digital de **Postres Artesanales Almendra**, una pastelería de Villa El Salvador (Lima). El cliente revisa los productos, arma su pedido con cantidades y fecha de entrega, y lo envía ya ordenado al WhatsApp del negocio.
 
+**En vivo:** https://anampa-dev.github.io/Bocaditos-ALMENDRA/
+
 ## El problema
 
 Los pedidos se tomaban a mano: el cliente preguntaba precios por mensaje, el negocio cotizaba cada vez desde cero y los detalles (cantidades, fecha, lugar de entrega) quedaban repartidos en conversaciones.
@@ -66,4 +68,4 @@ npx serve .
 
 ## Publicación
 
-Desplegado en Vercel como sitio estático (sin comando de build; la raíz del repositorio es la carpeta pública).
+Publicado con GitHub Pages desde la rama `main` (carpeta raíz), sin paso de build: cada push a `main` actualiza la web. El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
