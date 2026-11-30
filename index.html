@@ -26,6 +26,9 @@
     <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></g></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></g></symbol>
     <symbol id="i-train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".5" fill="currentColor"/><circle cx="14.5" cy="14" r=".5" fill="currentColor"/></g></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   </svg>
@@ -69,7 +72,22 @@
             <li><svg aria-hidden="true"><use href="#i-train"/></svg><span>Entrega en estaciones del tren</span></li>
           </ul>
         </div>
-        <figure class="hero__media photo" data-foto="portada"></figure>
+        <div class="slider" id="slider" role="region" aria-roledescription="carrusel" aria-label="Algunos de nuestros productos">
+          <ul class="slider__track" id="slider-track"></ul>
+          <div class="slider__controls">
+            <button type="button" class="slider__arrow" data-slide="-1" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <div class="slider__dots" id="slider-dots"></div>
+            <button type="button" class="slider__arrow" data-slide="1" aria-label="Foto siguiente"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORA POR CATEGORÍA -->
+    <section class="explore" aria-labelledby="explora-titulo">
+      <div class="wrap">
+        <h2 id="explora-titulo" class="sr-only">Explora la carta por categoría</h2>
+        <div class="explore__list" id="explora"></div>
       </div>
     </section>
 
@@ -156,6 +174,19 @@
         <div><dt>Entrega</dt><dd>En estaciones del tren; otras zonas con recargo.</dd></div>
         <div><dt>Pagos</dt><dd>Yape, Plin o transferencia.</dd></div>
       </dl>
+    </section>
+
+    <!-- DATOS CURIOSOS -->
+    <section class="facts-strip" aria-labelledby="datos-titulo">
+      <div class="wrap facts-strip__head">
+        <h2 id="datos-titulo">¿Sabías que…?</h2>
+        <p>Historias detrás de lo que llevas a tu mesa.</p>
+        <div class="facts-strip__nav">
+          <button type="button" class="slider__arrow" data-datos="-1" aria-label="Dato anterior"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button type="button" class="slider__arrow" data-datos="1" aria-label="Dato siguiente"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+      <ul class="facts-strip__track" id="datos" tabindex="0" aria-label="Datos curiosos, desliza para ver más"></ul>
     </section>
 
     <!-- HISTORIA -->

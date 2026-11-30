@@ -84,7 +84,7 @@
     categoria = b.dataset.cat;
     $$(".tab", tabs).forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
     pintarCarta();
-    const top = $("#carta").getBoundingClientRect().top + scrollY - 8;
+    const top = $("#carta").getBoundingClientRect().top + scrollY - $(".topbar").offsetHeight - 8;
     if (scrollY > top) scrollTo({ top, behavior: "smooth" });
   });
 
@@ -296,6 +296,120 @@
       ul.innerHTML = "<li>No se pudieron cargar los créditos.</li>";
     }
   });
+
+  /* ---------- Saltos a la carta (desde portada, categorías y datos) ---------- */
+  const irALaCarta = () => {
+    const top = $("#carta").getBoundingClientRect().top + scrollY - $(".topbar").offsetHeight - 8;
+    scrollTo({ top, behavior: reducirMovimiento.matches ? "auto" : "smooth" });
+  };
+  function elegirCategoria(cat) {
+    $("#buscar").value = ""; busqueda = "";
+    categoria = cat;
+    $$(".tab", tabs).forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.cat === cat)));
+    pintarCarta();
+    irALaCarta();
+  }
+  function buscarProducto(id) {
+    const p = porId.get(id);
+    $("#buscar").value = p.nombre;
+    busqueda = normalizar(p.nombre);
+    pintarCarta();
+    irALaCarta();
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-ir-producto], [data-ir-categoria]");
+    if (!a) return;
+    e.preventDefault();
+    if (a.dataset.irProducto) buscarProducto(a.dataset.irProducto);
+    else elegirCategoria(a.dataset.irCategoria);
+  });
+  const desde = (items) => Math.min(...items.flatMap((p) => p.precios.map(([, precio]) => precio)));
+
+  /* ---------- Portada: diapositivas ---------- */
+  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const slider = $("#slider");
+  const track = $("#slider-track");
+  const slides = D.portada || [];
+  track.innerHTML = slides.map((s, i) => {
+    const p = s.producto && porId.get(s.producto);
+    const titulo = s.titulo || p.nombre;
+    const precio = p ? `desde ${soles(desde([p]))}` : `desde ${soles(desde(D.productos.filter((x) => x.cat === s.categoria)))}`;
+    const destino = p ? `data-ir-producto="${p.id}"` : `data-ir-categoria="${s.categoria}"`;
+    return `<li class="slide" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}">
+      <img src="${escapar(s.src)}" alt="${escapar(s.alt)}" width="1200" height="960" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+      ${s.referencial ? '<span class="ref">Foto referencial</span>' : ""}
+      <a class="slide__tag" href="#carta" ${destino}><span><strong>${escapar(titulo)}</strong><small>${precio}</small></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </li>`;
+  }).join("");
+  $("#slider-dots").innerHTML = slides.map((_, i) => `<button type="button" class="slider__dot" data-ir="${i}" aria-label="Ver foto ${i + 1}"></button>`).join("");
+  let actual = 0;
+  const marcar = (i) => {
+    actual = i;
+    $$(".slide", track).forEach((s, j) => s.classList.toggle("is-active", j === i));
+    $$(".slider__dot").forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
+  };
+  const ir = (i) => {
+    const n = (i + slides.length) % slides.length;
+    track.scrollTo({ left: track.clientWidth * n, behavior: reducirMovimiento.matches ? "auto" : "smooth" });
+    marcar(n);
+  };
+  // Sincroniza el punto activo cuando se desliza con el dedo.
+  const listaSlides = $$(".slide", track);
+  const observador = new IntersectionObserver((entradas) => entradas.forEach((en) => {
+    if (en.isIntersecting) marcar(listaSlides.indexOf(en.target));
+  }), { root: track, threshold: 0.6 });
+  listaSlides.forEach((s) => observador.observe(s));
+  slider.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-slide], [data-ir]");
+    if (!b) return;
+    ir(b.dataset.ir !== undefined ? Number(b.dataset.ir) : actual + Number(b.dataset.slide));
+    reiniciar();
+  });
+  // Avanza sola; se detiene al pasar el mouse, al enfocar con teclado o si se pidió menos movimiento.
+  let tSlide, pausado = false;
+  const reiniciar = () => {
+    clearInterval(tSlide);
+    if (!reducirMovimiento.matches && slides.length > 1) tSlide = setInterval(() => { if (!pausado && !document.hidden) ir(actual + 1); }, 5500);
+  };
+  ["pointerenter", "focusin"].forEach((ev) => slider.addEventListener(ev, () => (pausado = true)));
+  ["pointerleave", "focusout"].forEach((ev) => slider.addEventListener(ev, () => (pausado = false)));
+  marcar(0);
+  reiniciar();
+
+  /* ---------- Explora por categoría ---------- */
+  $("#explora").innerHTML = D.categorias.map((c, i) => {
+    const items = D.productos.filter((p) => p.cat === c.id);
+    const foto = fotoDe(porId.get(c.foto));
+    return `<article class="tile tile--${c.color}${i % 2 ? " tile--flip" : ""}">
+      <p class="tile__big" aria-hidden="true">${escapar(c.corto)}</p>
+      <div class="tile__media"><img src="${escapar(foto.src)}" alt="" width="720" height="540" loading="lazy" decoding="async">${foto.referencial ? '<span class="ref">Foto referencial</span>' : ""}</div>
+      <div class="tile__card">
+        <h3>${escapar(c.nombre)}</h3>
+        <p>${escapar(c.descripcion || "")}</p>
+        <p class="tile__meta">${items.length} opciones · desde <strong>${soles(desde(items))}</strong></p>
+        <a class="btn btn--fresa" href="#carta" data-ir-categoria="${c.id}">Ver ${escapar(c.corto.toLowerCase())}</a>
+      </div>
+    </article>`;
+  }).join("");
+
+  /* ---------- ¿Sabías que…? ---------- */
+  const datos = $("#datos");
+  datos.innerHTML = (D.datosCuriosos || []).map((d, i) => {
+    const p = porId.get(d.producto);
+    const f = fotoDe(p);
+    return `<li class="fact fact--${["fresa", "mostaza", "pistacho", "cacao"][i % 4]}">
+      <div class="fact__img"><img src="${escapar(f.src)}" alt="" width="720" height="540" loading="lazy" decoding="async">${f.referencial ? '<span class="ref">Foto referencial</span>' : ""}</div>
+      <div class="fact__body">
+        <h3>${escapar(d.titulo)}</h3>
+        <p>${escapar(d.texto)}</p>
+        <a href="#carta" class="fact__link" data-ir-producto="${p.id}">Ver ${escapar(p.nombre)} en la carta <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </li>`;
+  }).join("");
+  $$("[data-datos]").forEach((b) => b.addEventListener("click", () => {
+    const paso = datos.querySelector(".fact")?.offsetWidth + 16 || 300;
+    datos.scrollBy({ left: paso * Number(b.dataset.datos), behavior: reducirMovimiento.matches ? "auto" : "smooth" });
+  }));
 
   /* ---------- Aviso breve y latido del contador ---------- */
   let tToast;

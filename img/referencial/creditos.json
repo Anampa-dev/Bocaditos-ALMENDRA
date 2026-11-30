@@ -376,5 +376,29 @@
   "perfil": "https://unsplash.com/@themephotos",
   "foto": "https://unsplash.com/photos/person-standing-and-making-dough-Hx7xdwhj2AY",
   "alt": "person standing and making dough"
+ },
+ "slide-tortas": {
+  "autor": "Jacob Thomas",
+  "perfil": "https://unsplash.com/@jacob225",
+  "foto": "https://unsplash.com/photos/chocolate-cake-with-cherries-and-cream-6jHpcBPw7i8",
+  "alt": "A three-layer chocolate cake with cream, dark cherries, and red glaze on a plate"
+ },
+ "slide-salados": {
+  "autor": "Carnivore Style",
+  "perfil": "https://unsplash.com/@carnivorestyle",
+  "foto": "https://unsplash.com/photos/burger-with-lettuce-and-tomato-b-ur-6LsdOI",
+  "alt": "burger with lettuce and tomato"
+ },
+ "slide-alfajores": {
+  "autor": "Gal Cohen",
+  "perfil": "https://unsplash.com/@cohgal",
+  "foto": "https://unsplash.com/photos/macaroons-and-glass-filled-with-milk-Gr8mawv4d74",
+  "alt": "macaroons and glass filled with milk"
+ },
+ "slide-cheesecake": {
+  "autor": "Andy Luo",
+  "perfil": "https://unsplash.com/@andy8647",
+  "foto": "https://unsplash.com/photos/a-close-up-of-a-tray-of-cupcakes-with-strawberries-on-top-1akzfnHS5oY",
+  "alt": "a close up of a tray of cupcakes with strawberries on top"
  }
 }
